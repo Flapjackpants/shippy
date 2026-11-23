@@ -25,8 +25,9 @@ Black-box tests check behaviour only through the public contract: the exported f
 - Write one for every row of the stage's **Black-box tests** table, the happy path of every contract, and every named error.
 - Use only public inputs and observable outputs: return values, thrown errors, responses, persisted state read back through a public API, and emitted events. Don't import private helpers, assert on internal calls or call order, read private fields, or mock the code under test. Fake only true external boundaries (network, clock, filesystem, third-party services), the way the project already does.
 - Follow the project's test conventions. If the contract doesn't exist yet, add only a stub with the exact signature that throws "not implemented", in a file the stage lists, so tests fail on assertions, not on imports.
-- Run them. Every new test must fail, for the expected reason. A test that already passes is testing nothing: fix it, or if existing code contradicts the plan, stop (⛔). A failure from a typo or bad import is a test bug: fix it first.
+- Run them. Unless the stage is `Kind: refactor` (below), every new test must fail, for the expected reason. A test that already passes is testing nothing: fix it, or if existing code contradicts the plan, stop (⛔). A failure from a typo or bad import is a test bug: fix it first.
 - No production logic in this phase.
+- `Kind: refactor`: these are characterization tests of current behaviour. Each must pass before you edit any production code; one that fails is a test bug, so fix the test. After the refactor they must pass unchanged. If one can only pass by editing it, the refactor changed behaviour: fix the code or stop (⛔).
 
 ## 2. Implement (Green)
 - Follow the steps in order: minimum code to pass that step's black-box tests, matching contracts exactly (names, signatures, types, error codes). Re-run that step's tests until green.

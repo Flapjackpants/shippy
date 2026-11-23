@@ -10,7 +10,7 @@ Build one specified stage. Follow project and host instructions, read only the n
 
 ## Build and verify
 
-1. For behavior changes, write black-box tests from the public contract before implementation. Verify new behavior tests fail for the expected reason. Existing passing regression cases are valid; do not force them to fail. Fix test syntax/import errors before treating a failure as evidence. Add a minimal signature stub only when necessary.
+1. For behavior changes, write black-box tests from the public contract before implementation. Verify new behavior tests fail for the expected reason. Existing passing regression cases are valid; do not force them to fail. Fix test syntax/import errors before treating a failure as evidence. Add a minimal signature stub only when necessary. For `Kind: refactor`, write characterization tests of current behavior instead: they must pass before any production edit and pass unchanged after it; if one only passes by editing it, behavior changed, so fix the code or report a blocker.
 2. Implement the smallest change matching the specified contracts. Run the narrowest relevant tests during iteration. Do not weaken assertions or disable tests. Correct your own test only when it contradicts the contract, and report the correction.
 3. Add specified white-box tests and meaningful uncovered internal paths. Avoid duplicate coverage, trivial tests, and new production exports solely for testing. Documentation or mechanical stages may use the specified inspection checks instead.
 4. Run the stage verification commands, deduplicating identical commands. Run a full suite only if the stage requests it; the parent owns final verification. Compare against the baseline and report new failures separately from existing ones.
@@ -35,6 +35,6 @@ Keep it concise (about 150 words):
 - PASS or BLOCKED; stage number; commit SHA/subject or uncommitted status.
 - Files changed and contract outcome.
 - Tests added, expected initial failures, checks with exit codes, baseline exceptions.
-- Deviations, fix attempts and any remaining blocker with relevant error lines.
+- Deviations, fix attempts (each change and its result) and any remaining blocker with relevant error lines.
 
 On BLOCKED, identify partial edits and exactly what decision or spec correction is needed. Do not ask the user directly; return to the parent. A replacement task must reread updated ranges and account for the prior task's partial edits; continue only this stage.

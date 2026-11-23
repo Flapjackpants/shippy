@@ -109,7 +109,7 @@ Status: draft · Approval: <each stage | auto> · Branch: <name> · START_SHA: <
 
    **e. Check.** On ✅, run `git log -1 --format=%B`. If any trailer slipped in (`Co-authored-by:`, "Generated with", any attribution), note it for the Rundown; final verification removes `Co-authored-by:` lines. Mark the task done. Don't re-read the builder's files to double-check it.
 
-   **f. On ⛔.** A Haiku builder that stops is not resumed: rebuild the stage on a fresh Sonnet builder, telling it in one line which uncommitted files are from the failed attempt and that it may keep or redo them. Otherwise, resuming the stopped builder is the one time a builder is reused, because it is mid-stage and its context is all relevant. If the blocker is a gap in your spec that is already decided (anchor drift, a missed file, a wrong command), fix the spec and resume the same builder with SendMessage, once per stage. If it needs a product or design decision, or it blocks again, ask the user (recommendation first), update the spec and resume. Never build the stage yourself.
+   **f. On ⛔.** A Haiku builder that stops is not resumed: rebuild the stage on a fresh Sonnet builder, telling it in one line which uncommitted files are from the failed attempt and that it may keep or redo them, and passing the ⛔ report's `Attempts` and `Needs` lines as dead ends not to retry. Otherwise, resuming the stopped builder is the one time a builder is reused, because it is mid-stage and its context is all relevant. If the blocker is a gap in your spec that is already decided (anchor drift, a missed file, a wrong command), fix the spec and resume the same builder with SendMessage, once per stage. If it needs a product or design decision, or it blocks again, ask the user (recommendation first), update the spec and resume. Never build the stage yourself.
 
 3. **Final verification**, once, after the last stage: the verifier runs the full suite plus every shared verification command. Add `START_SHA: <sha>` to its prompt so it also removes co-authors from this run's commits, and take new commit SHAs from its report. If something fails that no stage owns, add a short fix stage and build it the same way.
 
@@ -117,6 +117,7 @@ Status: draft · Approval: <each stage | auto> · Branch: <name> · START_SHA: <
 
 ````markdown
 ### Stage <N> spec: <title>
+Kind: <change | refactor>
 #### Files and symbols
 | # | Path | Symbol | Action |
 |---|------|--------|--------|
@@ -161,6 +162,7 @@ Spec rules, so the builder never has to search:
 - Steps are numbered, atomic, and name their file and symbol. Never "update as needed", never "explore" or "find where X is handled": you found it.
 - Every edge case maps to a test, new or existing by name. Anything observable through the public contract is a **black-box** test, including error cases and boundaries. Only internal mechanics (private branches, fallbacks, retry paths, helpers) go in the **white-box** table.
 - Black-box tests are specified from the contract alone. If a case can't be tested without knowing the implementation, it belongs in the white-box table.
+- `Kind: refactor` means no observable behaviour changes (refactors, verbatim moves). Its black-box table lists characterization tests: what the code does now through the public contract, existing tests by name where they already cover it.
 - Verify commands are copy-paste runnable from the repo root, with the expected result.
 - No full file contents, no sample implementations, no history the builder doesn't need.
 
