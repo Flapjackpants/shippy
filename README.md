@@ -145,7 +145,7 @@ Scores are BenchLM coding/agentic scores and benchmarks read on November 10, 202
 Left out: LiquidAI LFM 2.6B/1.7B (too small for agentic coding), Kilo's individual `:free` models (Kilo uses only `kilo/kilo-auto/free`) and Cline's paid models.
 </details>
 
-Fallback follows quota pools. Antigravity reports separate Gemini, Claude (shared by Opus 4.6 and Sonnet 4.6) and GPT pools; Kilo, Kimi Code, Devin, Qoder, Kiro, Junie, Copilot and Mistral Vibe each count as one pool; any other model is its own pool unless an error names the account. When a pool runs out, the skill skips every model in it and moves to the task's next free model; a model-specific failure skips only that model. Your fallbacks take over, in order, only after all of a task's free models have failed. Say `free-only` to disable fallbacks for a run. Paid fallbacks use each provider's subscription/API allowance; the planner always consumes its own allowance.
+Fallback follows quota pools. Antigravity reports separate Gemini, Claude (shared by Opus 4.6 and Sonnet 4.6) and GPT pools; OpenCode, Kilo, Kimi Code, Devin, Qoder, Kiro, Junie, Copilot and Mistral Vibe each count as one pool; any other model is its own pool unless an error names the account. When a pool runs out, the skill skips every model in it and moves to the task's next free model; a model-specific failure skips only that model. Your fallbacks take over, in order, only after all of a task's free models have failed. Say `free-only` to disable fallbacks for a run. Paid fallbacks use each provider's subscription/API allowance; the planner always consumes its own allowance.
 
 Provider failures are quota exhaustion, missing or expired models, authentication errors, disabled providers, and rate-limit, overload or network errors that persist after one retry. Failed tests and weak output do not trigger fallback. Because the skill does not check prices, an ended promotion could bill credit before a failure appears. The skill preserves partial work and stops the old worker before replacing it. See the [routing](skills/shippy-t3/references/provider-routing.md) and [recovery](skills/shippy-t3/references/provider-recovery.md) rules.
 
@@ -213,7 +213,7 @@ The planner then draws on the Antigravity Gemini pool that Gemini workers also u
 | Provider | Sign in | Models shippy uses | Free allowance (as reported, Nov 2026) |
 |---|---|---|---|
 | Antigravity | Google account in Antigravity | Gemini 3.8 Flash, Claude Opus/Sonnet 4.6, GPT-OSS 120B | Separate Gemini, Claude and GPT pools; T3's quota panel shows each reset time (about 7 days for Claude and GPT) |
-| OpenCode | Built in; free models need no sign-in | DeepSeek, GLM, Inkling 2 Small, MiMo, LongCat and other free models | Promotional; no published allowance |
+| OpenCode | Built in; free models need no sign-in | DeepSeek, GLM, Inkling 2 Small, MiMo, LongCat and other free models | Promotional; all free models share one pool; no published allowance |
 | Kilo | Kilo account via T3's sign-in prompt | `kilo/kilo-auto/free` | 200 requests per hour per IP |
 | Cline | `cline auth` | `:free` models | Rate-limited |
 | Kimi Code (limited) | Run `kimi`, then `/setup` | K3.1 Pro, K3 | Plan quota; free tier unclear and may use a paid plan |

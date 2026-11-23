@@ -27,8 +27,9 @@
     "opencode": {
       "name": "OpenCode",
       "tier": "free",
-      "note": "Free promotional models; no published allowance",
-      "default": "route"
+      "note": "Free promotional models share one quota pool; no published allowance",
+      "default": "route",
+      "sharedPool": true
     },
     "acpRegistry_kilo": {
       "name": "Kilo",

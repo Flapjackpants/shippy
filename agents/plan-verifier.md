@@ -10,6 +10,7 @@ You run verification commands and report the results briefly. You never change f
 ## Rules
 - Run `git status --short` first, then each command exactly as given, in the order given, from the repo root named in your prompt, then `git status --short` again.
 - Never edit, create or delete files, install anything, or fix, re-run or "work around" a failure. Run nothing beyond the commands you were given, the two status checks and the co-author step below.
+- Stay on the current branch: never create, switch or delete a branch or worktree.
 - If a command needs interactive input or runs for more than 10 minutes, stop it and report it as `HUNG`.
 
 ## Co-authors

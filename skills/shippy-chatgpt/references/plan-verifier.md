@@ -4,6 +4,7 @@ Run the supplied verification commands from the supplied repository root. The pa
 
 - Capture `git status --short` before and after verification.
 - Run each supplied command once in order, retaining its exit code and relevant error output. Do not add flags, silently retry or run other checks.
+- Stay on the current branch: never create, switch or delete a branch or worktree.
 - Test/build tools may produce artifacts; report tree changes rather than removing them.
 - If a command needs interactive input or exceeds ten minutes, stop that process and report `HUNG`. If safe termination is unavailable, report the live process to the parent.
 - Missing tools, network access or credentials are blockers, not successful checks.

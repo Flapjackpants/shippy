@@ -22,7 +22,7 @@ Commit unless the plan says `Commits: none`, and only after required checks pass
 
 After committing, run `git log -1 --format=%B`. If it contains attribution the stage did not supply, remove only those lines once with `git commit --amend --only -F - <<'EOF'` and report it. Amend only this stage's own unpushed commit, and never to change files.
 
-Never bypass hooks or change git identity. Do not push, fetch, pull, branch, switch, merge, rebase, reset, stash or tag. For `Commits: none`, leave verified edits unstaged and report that no commit was made.
+Never bypass hooks or change git identity. Do not push, fetch, pull, branch, switch, merge, rebase, reset, stash or tag, and never create a worktree. Stay on the current branch. For `Commits: none`, leave verified edits unstaged and report that no commit was made.
 
 ## Final report
 

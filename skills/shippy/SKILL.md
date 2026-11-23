@@ -11,6 +11,8 @@ Phases: **Roadmap** (read-only, all design questions settled, approved) → **Mo
 
 Each stage is detailed only after the previous one is committed, so its code anchors always match the real code.
 
+You and every sub-agent stay on the current branch in the current checkout: never create, switch or delete a branch or worktree, and never dispatch with `isolation: "worktree"`. Branching is the user's call.
+
 ## Showing the user
 
 Some apps collapse or summarize text written between tool calls. Anything the user must read to decide (the roadmap, a stage summary) must reach them in full:
