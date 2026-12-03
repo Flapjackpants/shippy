@@ -137,7 +137,7 @@
       "id": "gemini-3.8-flash",
       "label": "Gemini 3.8 Flash",
       "options": {
-        "thinking_level": "medium"
+        "thought_level": "medium"
       },
       "ranks": {
         "high-risk": 3,
@@ -217,7 +217,7 @@
       "id": "claude-opus-4-6-thinking",
       "label": "Claude Opus 4.6 Thinking",
       "options": {
-        "thinking_level": "medium"
+        "thought_level": "medium"
       },
       "ranks": {
         "high-risk": 9,
@@ -243,7 +243,7 @@
       "id": "claude-sonnet-4-6",
       "label": "Claude Sonnet 4.6",
       "options": {
-        "thinking_level": "medium"
+        "thought_level": "medium"
       },
       "ranks": {
         "high-risk": 11,
@@ -371,7 +371,7 @@
       "id": "gpt-oss-120b-medium",
       "label": "GPT-OSS 120B Medium",
       "options": {
-        "thinking_level": "medium"
+        "thought_level": "medium"
       },
       "ranks": {
         "mechanical": 17,

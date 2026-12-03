@@ -120,7 +120,7 @@ class TestConfigureBlackBox(unittest.TestCase):
         routes = self.configure.build_routes(self.catalog, cfg)
         rendered = self.configure.render_routes(self.catalog, routes)
         self.assertIn(
-            'antigravity:gemini-3.8-flash {"thinking_level":"medium"} [pool antigravity/gemini]',
+            'antigravity:gemini-3.8-flash {"thought_level":"medium"} [pool antigravity/gemini]',
             rendered,
         )
         self.assertIn(
