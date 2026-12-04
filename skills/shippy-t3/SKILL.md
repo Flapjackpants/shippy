@@ -1,15 +1,15 @@
 ---
 name: shippy-t3
-description: Plan and build code changes in T3 with a Claude Opus, GPT-6 Astra or Gemini 3.8 Flash orchestrator and free workers from every connected T3 provider, ranked per task, with configurable fallbacks. Use when the user invokes shippy-t3 or $shippy-t3, asks to configure its providers, or requests the T3 shippy workflow.
+description: Plan and build code changes in T3 with a Claude Opus, GPT-6 Astra or Gemini 4 Hydrogen orchestrator and free workers from every connected T3 provider, ranked per task, with configurable fallbacks. Use when the user invokes shippy-t3 or $shippy-t3, asks to configure its providers, or requests the T3 shippy workflow.
 ---
 
 # Shippy for T3
 
-The orchestrator (Claude Opus, GPT-6 Astra or Gemini 3.8 Flash) investigates, designs the roadmap, writes stage specs and assesses the final result. Free workers from the user's T3 providers build stages and run verification commands, best model first per task. Fallback workers take over only after a task's free routes have confirmed provider failures. This variant is unbenchmarked; do not promise savings or equivalent quality.
+The orchestrator (Claude Opus, GPT-6 Astra or Gemini 4 Hydrogen) investigates, designs the roadmap, writes stage specs and assesses the final result. Free workers from the user's T3 providers build stages and run verification commands, best model first per task. Fallback workers take over only after a task's free routes have confirmed provider failures. This variant is unbenchmarked; do not promise savings or equivalent quality.
 
 ## Runtime and model contract
 
-- Preferred orchestrator: a Claude Opus (`claude-opus-5-5`), GPT-6 Astra (`gpt-6-astra`) or Antigravity Gemini 3.8 Flash (`gemini-3.8-flash`, free) main session. A skill cannot switch the active session. If invoked under another model, explain that mismatch before execution and ask whether to continue with that orchestrator or let the user select one of these. Never silently add a second planning layer or create a new top-level thread.
+- Preferred orchestrator: a Claude Opus (`claude-opus-5-5`), GPT-6 Astra (`gpt-6-astra`) or Antigravity Gemini 4 Hydrogen (`gemini-4-hydrogen`, free) main session. A skill cannot switch the active session. If invoked under another model, explain that mismatch before execution and ask whether to continue with that orchestrator or let the user select one of these. Never silently add a second planning layer or create a new top-level thread.
 - If invoked with `configure`, tell the user to run `python3 <absolute skill directory>/scripts/configure.py` in a terminal to set connected providers and fallbacks, then stop.
 - Worker routing rules are in [references/provider-routing.md](references/provider-routing.md); read it and the routes file it names before planning dispatches. Categories are task assignments, not claims that a free model equals a paid one in quality.
 - Running tests is not an independent correctness review: the orchestrator assesses whether the implementation satisfies requirements and whether checks cover changed contracts. High-risk work needs smaller stages and explicit contracts, regardless of executor.

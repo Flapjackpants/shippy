@@ -40,30 +40,30 @@ class TestConfigureBlackBox(unittest.TestCase):
         routes = self.configure.build_routes(self.catalog, cfg)
 
         expected_hr = [
+            "gemini-4-hydrogen",
             "opencode/deepseek-v4.1-flash-free",
-            "gemini-3.8-flash",
-            "opencode/inkling-2-small-free",
             "opencode/mimo-v2.6-flash-free",
+            "baidu/ernie-5.5-flash-preview:free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["high-risk"]["free"]], expected_hr
         )
 
         expected_ord = [
-            "gemini-3.8-flash",
+            "gemini-4-hydrogen",
             "opencode/deepseek-v4.1-flash-free",
-            "opencode/inkling-2-small-free",
             "opencode/mimo-v2.6-flash-free",
+            "baidu/ernie-5.5-flash-preview:free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["ordinary"]["free"]], expected_ord
         )
 
         expected_mech = [
-            "opencode/glm-5.3-flash-free",
             "opencode/mimo-v2.6-flash-free",
-            "opencode/longcat-2.5-free",
-            "opencode/inkling-2-small-free",
+            "opencode/hy4-flash-free",
+            "baidu/ernie-5.5-flash-preview:free",
+            "kilo/kilo-auto/free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["mechanical"]["free"]], expected_mech
@@ -71,9 +71,9 @@ class TestConfigureBlackBox(unittest.TestCase):
 
         expected_ver = [
             "kilo/kilo-auto/free",
-            "opencode/glm-5.3-flash-free",
             "opencode/mimo-v2.6-flash-free",
-            "opencode/longcat-2.5-free",
+            "opencode/hy4-flash-free",
+            "baidu/ernie-5.5-flash-preview:free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["verification"]["free"]], expected_ver
@@ -113,18 +113,18 @@ class TestConfigureBlackBox(unittest.TestCase):
 
     def test_05_tags_in_rendered_output(self):
         cfg = {
-            "routes": ["antigravity", "acpRegistry_kimi_code"],
+            "routes": ["antigravity", "acpRegistry_devin"],
             "fallbacks": [],
             "perCategory": 4,
         }
         routes = self.configure.build_routes(self.catalog, cfg)
         rendered = self.configure.render_routes(self.catalog, routes)
         self.assertIn(
-            'antigravity:gemini-3.8-flash {"thought_level":"medium"} [pool antigravity/gemini]',
+            'antigravity:gemini-4-hydrogen {"thought_level":"medium"} [pool antigravity/gemini]',
             rendered,
         )
         self.assertIn(
-            'acpRegistry_kimi_code:kimi-code/k3.1-pro {"thinking":"high"} [pool acpRegistry_kimi_code] [limited]',
+            'acpRegistry_devin:swe-2-flash-medium {} [pool acpRegistry_devin] [limited]',
             rendered,
         )
 
@@ -198,7 +198,7 @@ class TestConfigureBlackBox(unittest.TestCase):
             orig = os.environ.get("SHIPPY_CONFIG_DIR")
             try:
                 os.environ["SHIPPY_CONFIG_DIR"] = tmp_dir
-                inputs = iter(["12", "12", "s"])
+                inputs = iter(["11", "11", "s"])
                 with patch("builtins.input", side_effect=inputs), \
                      patch("sys.stdin.isatty", return_value=True), \
                      patch("sys.stdout", new_callable=io.StringIO):
