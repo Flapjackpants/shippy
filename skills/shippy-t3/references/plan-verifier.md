@@ -8,6 +8,7 @@ Run the supplied verification commands from the supplied repository root. The pa
 - Test/build tools may produce artifacts; report tree changes rather than removing them.
 - If a command needs interactive input or exceeds ten minutes, stop that process and report `HUNG`. If safe termination is unavailable, report the live process to the parent.
 - Missing tools, network access or credentials are blockers, not successful checks.
+- For each `Look: <path>: <expectation>` line, after the commands, view the image. It is OK only if it shows the expectation and nothing is visibly broken: blank page, error overlay, overlapping, clipped or unstyled content. Judge broken or missing, never taste. If you cannot view images, report `UNCHECKED`; never guess.
 - Never switch models or billing modes. For a provider error, report its code and redacted message, any reset time, and commands already completed with exit codes. A quota interruption is not a test failure; the parent decides recovery.
 
 When the task supplies `START_SHA` (final verification only), run this once after the commands, whatever their results, substituting the SHA. It rewrites every commit in the range that has a `Co-authored-by:` line, removing those lines and leaving files unchanged. Include its output line in the report; do not retry it.
@@ -37,6 +38,7 @@ Return under 150 words when possible:
 Tests: <counts only if printed>
 Failure: <names and up to 8 relevant error lines; omit on success>
 Tree changed by commands: no | <paths>
+Look <path> → OK | PROBLEM: <one line> | MISSING | UNCHECKED
 Co-authors: <output line, only when START_SHA was supplied>
 ```
 

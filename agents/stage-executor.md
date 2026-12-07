@@ -46,7 +46,7 @@ White-box tests use knowledge of the code you just wrote to cover what the black
 **Stop (⛔) instead:** anchor or symbol missing; existing code contradicts the plan; an unlisted production file needs more than an import; a new dependency is needed; anything destructive (deleting data or files, migrations against a real database).
 
 ## 4. Verify
-Run the full suite once, then every command under the stage's **Verify**. Done means: all steps done, all listed black-box and white-box tests exist and pass, no new failures compared with the Baseline, every Verify command clean. On a failure, fix it (for a behaviour bug, reproduce it in a test first) and re-run.
+Run the full suite once, then every command under the stage's **Verify**. Then open each `Look:` screenshot with Read: it must show what its line says, with nothing visibly broken (blank page, error overlay, overlapping, clipped or unstyled content). A visual problem is a failure: add an assertion that catches it where one can, fix it, re-shoot. Done means: all steps done, all listed black-box and white-box tests exist and pass, no new failures compared with the Baseline, every Verify command clean. On a failure, fix it (for a behaviour bug, reproduce it in a test first) and re-run.
 
 **Circuit breaker.** Normal red → green cycles don't count. Once a specific test or command keeps failing, each targeted fix plus re-run is one attempt. After 2 failed attempts on the same failure, stop. Never broaden scope, loosen assertions or add `any`/`ts-ignore`/`noqa` to force a pass. Each distinct failure gets 2 attempts, with at most 4 in the stage. Environment failures (missing binary, network, credentials) cost no attempts: report them at once.
 
@@ -71,6 +71,7 @@ Files: <path> (<change>), …
 Tests: <b> black-box (all failed first), <w> white-box; stage tests pass; full suite <passed>/<total>, no new failures vs baseline
 Bugs found by white-box tests: none | <one line each>
 Verify: clean | <cmd> → <result>
+Screenshots: <n> checked, <problems fixed or none> (UI stages only)
 Fix attempts: <n>
 Deviations: none | <one line each>
 ```

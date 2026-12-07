@@ -46,6 +46,7 @@ Until the roadmap is approved, change nothing except the plan file: reads, searc
    - `git rev-parse --abbrev-ref HEAD`, `git rev-parse HEAD` (record as START_SHA), `git status --short`. If HEAD is detached or a merge, rebase or cherry-pick is in progress, stop and tell the user. Files already modified or untracked are the user's: list them, never stage them.
    - `git log --oneline -15` for the repo's commit style and scopes.
    - Find the exact commands for one test file, the full suite, typecheck, lint and build.
+   - **UI work:** find the end-to-end runner (Playwright, Cypress, …), how it starts the app, and a screenshot folder the repo already ignores. If there is no runner, adding one is a design question for step 4 (recommend Playwright).
    - **Quiet test output.** Builders re-read every test log on every later turn, so write each test command with the runner's quiet, failures-only setting (e.g. `pytest -q --tb=short`, `vitest run --reporter=dot`, `jest --silent`, `cargo test -q`, `go test` without `-v`), as long as it still prints each failing test's name, assertion and location. Never pick a setting that hides failure details: output too thin to diagnose forces re-runs that cost more than they save. Check the project's runner and config before choosing; if unsure a flag exists, run it once with `--help`.
 3. **Investigate, targeted.** Start from named entry points, traces or the likeliest modules; expand only as needed. Record `path:line` references. In a large or unfamiliar repo, hand wide searches ("where is X handled", "every caller of Y") to the Agent tool with `subagent_type: "Explore"` and `model: "haiku"`, asking for paths and line numbers only. Then read the ranges that matter yourself. Never take anchors or design conclusions from it. For bugs, state the root cause as a falsifiable claim ("X because Y at `file:line` assumes Z"); if it's unconfirmed, Stage 1 starts with a cheap diagnostic.
 4. **Ask, don't assume** (rules under Asking). Ask when a decision would change the plan and can't be settled from the code or a conventional default: target behaviour, API shape, data model, scope, library, stage split. Ask early only if the goal itself is unclear; ask design trade-offs after investigating, so the options are concrete. Before each round, show the user the context the question needs (Showing the user), in a few lines. Conventional defaults are not questions: pick them and list them under Assumptions. Several rounds are fine. **Settle every design decision now**, so stage specs never reopen design.
@@ -111,7 +112,7 @@ Status: draft · Approval: <each stage | auto> · Branch: <name> · START_SHA: <
 
    **f. On ⛔.** A Haiku builder that stops is not resumed: rebuild the stage on a fresh Sonnet builder, telling it in one line which uncommitted files are from the failed attempt and that it may keep or redo them, and passing the ⛔ report's `Attempts` and `Needs` lines as dead ends not to retry. Otherwise, resuming the stopped builder is the one time a builder is reused, because it is mid-stage and its context is all relevant. If the blocker is a gap in your spec that is already decided (anchor drift, a missed file, a wrong command), fix the spec and resume the same builder with SendMessage, once per stage. If it needs a product or design decision, or it blocks again, ask the user (recommendation first), update the spec and resume. Never build the stage yourself.
 
-3. **Final verification**, once, after the last stage: the verifier runs the full suite plus every shared verification command. Add `START_SHA: <sha>` to its prompt so it also removes co-authors from this run's commits, and take new commit SHAs from its report. If something fails that no stage owns, add a short fix stage and build it the same way.
+3. **Final verification**, once, after the last stage: the verifier runs the full suite plus every shared verification command, and every UI stage's end-to-end command and `Look:` lines, so all views are re-shot after the last change. On a visual problem, open that screenshot yourself before writing the fix stage. Add `START_SHA: <sha>` to its prompt so it also removes co-authors from this run's commits, and take new commit SHAs from its report. If something fails that no stage owns, add a short fix stage and build it the same way.
 
 ### Stage spec template (append under Stage specs)
 
@@ -147,6 +148,8 @@ Kind: <change | refactor>
 ```bash
 <cmd>   # expect: <result>
 ```
+<!-- UI stages: one line per screenshot -->
+Look: `<screenshot path>`: <what must be visible>
 
 #### Commit
 ```text
@@ -164,6 +167,7 @@ Spec rules, so the builder never has to search:
 - Black-box tests are specified from the contract alone. If a case can't be tested without knowing the implementation, it belongs in the white-box table.
 - `Kind: refactor` means no observable behaviour changes (refactors, verbatim moves). Its black-box table lists characterization tests: what the code does now through the public contract, existing tests by name where they already cover it.
 - Verify commands are copy-paste runnable from the repo root, with the expected result.
+- **UI stage:** the black-box table includes end-to-end cases that open each changed view in the running app, drive the changed interaction, assert the key visible elements, and save a screenshot per view and state (e.g. empty, error, mobile width) to the ignored folder. Verify lists the end-to-end command and one `Look:` line per screenshot.
 - No full file contents, no sample implementations, no history the builder doesn't need.
 
 ### Builder
@@ -187,7 +191,7 @@ Spec rules, so the builder never has to search:
 
 ### Verifier (Haiku)
 
-Test logs are long, so the verifier runs commands and returns only a short summary. Dispatch with `subagent_type: "plan-verifier"`, `run_in_background: false`, and the prompt `Repo: <root>` followed by the commands one per line. If that type isn't available, use `general-purpose` with `model: "haiku"`, starting the prompt with `First read <path to plan-verifier.md> and follow it exactly.` Trust its report. Re-run a command yourself only if the report is unreadable.
+Test logs are long, so the verifier runs commands and returns only a short summary. Dispatch with `subagent_type: "plan-verifier"`, `run_in_background: false`, and the prompt `Repo: <root>` followed by the commands one per line, then any `Look:` lines. If that type isn't available, use `general-purpose` with `model: "haiku"`, starting the prompt with `First read <path to plan-verifier.md> and follow it exactly.` Trust its report. Re-run a command yourself only if the report is unreadable.
 
 ### Commit rules (the builder follows these)
 - One commit per stage: its tests and implementation together, so every commit is green. Use the stage's commit message.
@@ -217,7 +221,7 @@ Read targeted diffs (`git diff -U2 START_SHA..HEAD -- <path>`) only for public A
 
 **Breaking changes / migration:** <what consumers must do, or "None.">
 
-**Tests:** <black-box and white-box tests added, by area>; bugs the white-box tests caught: <list or none>; final full suite <result from Phase 2 step 3>
+**Tests:** <black-box and white-box tests added, by area>; bugs the white-box tests caught: <list or none>; screenshots checked: <n, or omit>; final full suite <result from Phase 2 step 3>
 
 **Roadmap changes, deviations & assumptions:** <from the stage loop and builder reports, or "None.">
 
