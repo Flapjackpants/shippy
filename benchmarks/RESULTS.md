@@ -11,6 +11,7 @@ than linking to a local path.
 
 | Date | Change | Experiment (run ids) | Result | Decision |
 |---|---|---|---|---|
+| 2026-12-06 | UI stages add end-to-end screenshot cases; builder and final verifier view each `Look:` screenshot (all three variants) | none | Not benchmarked: no current case changes UI | Adopted on user request; needs a frontend case and a paired run |
 
 ## Runs
 

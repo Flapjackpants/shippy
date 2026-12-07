@@ -12,7 +12,7 @@ Small changes (about 3 files or fewer, one obvious design, no migration or publi
 Everything else runs in **Full** mode:
 
 1. **Roadmap.** The session model investigates read-only, settles every design question with you, and writes a staged roadmap. You approve it and choose to confirm each stage or run automatically.
-2. **Stage loop.** Each stage's spec is written just before it is built, with code anchors from the current HEAD, so it can't drift. A fresh sub-agent then writes black-box tests, the implementation and white-box tests, verifies the stage and commits it as one Conventional Commit.
+2. **Stage loop.** Each stage's spec is written just before it is built, with code anchors from the current HEAD, so it can't drift. A fresh sub-agent then writes black-box tests, the implementation and white-box tests, verifies the stage and commits it as one Conventional Commit. For UI changes, those tests include end-to-end cases that open each changed view and save screenshots; the builder, then the final verifier, look at every screenshot and flag anything missing or visibly broken.
 3. **Rundown.** You get a summary and a ready-to-paste PR description. Nothing is pushed.
 
 ## How it saves tokens
