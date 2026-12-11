@@ -61,15 +61,15 @@ Restart Claude Code afterwards.
 
 ### ChatGPT / Codex version (experimental)
 
-The separate [shippy-chatgpt skill](skills/shippy-chatgpt/SKILL.md) uses **GPT-6 Astra as the session orchestrator** and **GPT-6 Sol at medium reasoning** for ordinary implementation stages, and **GPT-6 Luna at medium reasoning** for mechanical stages and command verification. Astra assesses final correctness and test adequacy. The Claude version is unchanged. This port has passed structural validation but has not been run end to end or benchmarked.
+The separate [shippy-chatgpt skill](skills/shippy-chatgpt/SKILL.md) uses **GPT-6.3 Astra** to plan stages and assess final correctness and test adequacy. **GPT-6.1 Sol** and **GPT-6.1 Luna** build stages at medium reasoning. The Claude version is unchanged. This port has passed structural validation but has not been run end to end or benchmarked.
 
 | Role | Model |
 |---|---|
-| Roadmap, stage specs and final assessment | Session, normally GPT-6 Astra |
-| Default stages | GPT-6 Sol, medium reasoning |
-| Wide code searches during planning | GPT-6 Luna, medium reasoning |
-| Mechanical stages | GPT-6 Luna, medium reasoning |
-| Baseline and final test runs | GPT-6 Luna, medium reasoning |
+| Roadmap, stage specs and final assessment | GPT-6.3 Astra session |
+| Default stages | GPT-6.1 Sol, medium reasoning |
+| Wide code searches during planning | GPT-6.1 Luna, medium reasoning |
+| Mechanical stages | GPT-6.1 Luna, medium reasoning |
+| Baseline and final test runs | GPT-6.1 Luna, medium reasoning |
 
 Install without cloning: download the self-contained skill directly into Codex's user skill directory. Re-run this command to update it after changes are published to `main`:
 
@@ -81,7 +81,7 @@ mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
 )
 ```
 
-Select Astra for the session, then invoke:
+Select GPT-6.3 Astra for the session, then invoke:
 
 ```text
 $shippy-chatgpt add rate limiting to the public API

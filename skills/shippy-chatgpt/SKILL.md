@@ -1,6 +1,6 @@
 ---
 name: shippy-chatgpt
-description: Plan and build a code change in stages using Astra as orchestrator and fresh Sol agents at medium reasoning for implementation, and Luna medium for mechanical stages and command verification. Use when the user requests the ChatGPT version of shippy or invokes $shippy-chatgpt.
+description: Plan and build code changes in stages with GPT-6.3 Astra orchestrating, GPT-6.1 Sol implementing, and GPT-6.1 Luna handling mechanical stages and verification. Both workers use medium reasoning. Use when the user requests the ChatGPT version of shippy or invokes $shippy-chatgpt.
 ---
 
 # Shippy for ChatGPT / Codex
@@ -9,10 +9,10 @@ Astra investigates, designs the roadmap and writes each stage spec. Fresh Sol ag
 
 ## Runtime and model contract
 
-- Orchestrator: the current session, preferably `gpt-6-astra`. A skill cannot change its own session model. If the session uses another model, disclose it and honor the user's choice before claiming an Astra run.
-- Default builder: `gpt-6-sol`, reasoning effort `medium`, for stages with meaningful logic, debugging, interacting components or high-risk behavior. Make high-risk stages smaller and contracts explicit.
-- Mechanical builder: `gpt-6-luna`, reasoning effort `medium`, only for tightly specified stages requiring little implementation judgment: renames, docs, config, fixtures or wiring existing functions. A small file count alone does not make a stage mechanical.
-- Baseline and final command verifier: `gpt-6-luna`, reasoning effort `medium`. Astra assesses correctness and test adequacy; a passing command report is not an independent code review.
+- Orchestrator: `gpt-6.3-astra` in the current session. A skill cannot switch its own session model. If the session uses another model, disclose the mismatch and ask before proceeding.
+- Default builder: `gpt-6.1-sol`, reasoning effort `medium`, for stages with meaningful logic, debugging, interacting components or high-risk behavior. Make high-risk stages smaller and contracts explicit.
+- Mechanical builder: `gpt-6.1-luna`, reasoning effort `medium`, only for tightly specified stages requiring little implementation judgment: renames, docs, config, fixtures or wiring existing functions. A small file count alone does not make a stage mechanical.
+- Baseline and final command verifier: `gpt-6.1-luna`, reasoning effort `medium`. Astra assesses correctness and test adequacy; a passing command report is not an independent code review.
 - Preserve exact model generations and effort settings. Do not silently substitute unavailable models or escalate a blocked Luna stage to Sol; obtain agreement unless that escalation is already authorized in the plan.
 - Requires repository read/write access, command execution and a subagent tool that supports the requested model and reasoning. Check actual capabilities before starting. If missing, explain what is unavailable; do not pretend a prompt creates agents or changes their models.
 - Explicitly delegate each implementation stage and baseline/final verification. Run stages sequentially in the shared checkout; never run two writers together. You and every child stay on the current branch in the shared checkout: never create, switch or delete a branch or worktree, and state this in every child task. Children must not delegate.
@@ -30,7 +30,7 @@ Ask with the host's question tool. Never invent Claude's `AskUserQuestion` or pl
 Until the plan is approved, change nothing except the plan file: reads, searches and read-only git only. Run an existing test only to reproduce a reported failure.
 
 1. Read project instructions, inspect git status and record branch and `START_SHA`. Preserve existing edits and staged files. Stop for an in-progress merge/rebase/cherry-pick or detached HEAD before making commits.
-2. Investigate relevant code, existing tests and exact verification commands. For UI work, find the end-to-end runner (Playwright, Cypress, ...), how it starts the app and a screenshot folder the repo already ignores; with no runner, adding one is a design question (recommend Playwright). Prefer targeted searches. Use quiet test flags only when supported and failure details remain visible. State a falsifiable root cause for bugs; if uncertain, make the first stage diagnostic. In a large or unfamiliar repo, hand wide searches to a fresh read-only `gpt-6-luna` agent at `medium` reasoning (`fork_turns: "none"`) asking for paths, line numbers and signatures only, no edits; then read the ranges that matter yourself. Never take anchors or design conclusions from it.
+2. Investigate relevant code, existing tests and exact verification commands. For UI work, find the end-to-end runner (Playwright, Cypress, ...), how it starts the app and a screenshot folder the repo already ignores; with no runner, adding one is a design question (recommend Playwright). Prefer targeted searches. Use quiet test flags only when supported and failure details remain visible. State a falsifiable root cause for bugs; if uncertain, make the first stage diagnostic. In a large or unfamiliar repo, hand wide searches to a fresh read-only `gpt-6.1-luna` agent at `medium` reasoning (`fork_turns: "none"`) asking for paths, line numbers and signatures only, no edits; then read the ranges that matter yourself. Never take anchors or design conclusions from it.
 3. Use one stage for a small, obvious change (roughly three files, no migration or API change). Otherwise write a roadmap with dependency-ordered stages, each independently verifiable and roughly eight files or fewer. Set shared signatures, error behavior and schema contracts before building.
 4. Ask, don't assume. After investigating, so the options are concrete, ask whenever a decision would change the plan and neither code nor a conventional default settles it: target behavior, API shape, data model, scope, library or stage split. List conventional defaults under Assumptions. Several rounds are fine; settle every design decision before building.
 5. Write the plan: commands, conventions, non-goals, existing changes, assumptions, and later the baseline results. With more than one stage, if plan-mode tools are exposed, enter plan mode, write it to the file plan mode names, and copy that file to `.plans/<slug>.md` once approved. Otherwise write `.plans/<slug>.md`. Exclude it locally through the repository's git exclude file if needed, using `git rev-parse --git-path info/exclude` rather than assuming `.git` is a directory. Keep it out of commits.
@@ -67,14 +67,14 @@ Use this only when the host exposes this schema and allows native dispatch for t
 ```javascript
 collaboration.spawn_agent({
   task_name: "stage_1",
-  model: "gpt-6-sol",
+  model: "gpt-6.1-sol",
   reasoning_effort: "medium",
   fork_turns: "none",
   message: "Build Stage 1 only. Repo: <absolute root>. Read project instructions and <absolute skill directory>/references/stage-executor.md. Plan: <absolute plan path>. Read Shared context lines <a>-<b> and Stage 1 spec lines <c>-<d>. Do not delegate."
 })
 ```
 
-Use a unique task name per stage and fresh verification run. `fork_turns: "none"` avoids inherited orchestration history and allows explicit model/effort overrides. The prompt must supply every needed path and constraint. For a mechanical builder, change the model to `gpt-6-luna` and keep `medium` effort. For verification, explicitly select `gpt-6-luna` at `medium`, point to `references/plan-verifier.md`, and supply the repository root and exact commands.
+Use a unique task name per stage and fresh verification run. `fork_turns: "none"` avoids inherited orchestration history and allows explicit model/effort overrides. The prompt must supply every needed path and constraint. For a mechanical builder, change the model to `gpt-6.1-luna` and keep `medium` effort. For verification, explicitly select `gpt-6.1-luna` at `medium`, point to `references/plan-verifier.md`, and supply the repository root and exact commands.
 
 ## Finish
 
