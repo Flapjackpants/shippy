@@ -40,8 +40,8 @@ class TestConfigureBlackBox(unittest.TestCase):
         routes = self.configure.build_routes(self.catalog, cfg)
 
         expected_hr = [
-            "gemini-4-hydrogen",
             "opencode/deepseek-v4.1-flash-free",
+            "gemini-4-hydrogen",
             "opencode/mimo-v2.6-flash-free",
             "baidu/ernie-5.5-flash-preview:free",
         ]
@@ -51,9 +51,9 @@ class TestConfigureBlackBox(unittest.TestCase):
 
         expected_ord = [
             "gemini-4-hydrogen",
+            "opencode/muse-ember-1.1-free",
             "opencode/deepseek-v4.1-flash-free",
             "opencode/mimo-v2.6-flash-free",
-            "baidu/ernie-5.5-flash-preview:free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["ordinary"]["free"]], expected_ord

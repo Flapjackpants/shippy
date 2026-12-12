@@ -99,8 +99,8 @@ Default routes, used until you run the configure tool:
 
 | Task | Free models, best first | Fallbacks |
 |---|---|---|
-| High-risk (concurrency, auth, crypto, migrations, hard debugging) | Gemini 4 Hydrogen (Antigravity), DeepSeek V4.1 Flash (OpenCode), MiMo V2.6 Flash (OpenCode), ERNIE 5.5 Flash Preview (Cline) | Sol medium, then Sonnet medium |
-| Ordinary stages | Gemini 4 Hydrogen, DeepSeek V4.1 Flash, MiMo V2.6 Flash, ERNIE 5.5 Flash Preview | Sol medium, then Sonnet medium |
+| High-risk (concurrency, auth, crypto, migrations, hard debugging) | DeepSeek V4.1 Flash (OpenCode), Gemini 4 Hydrogen (Antigravity), MiMo V2.6 Flash (OpenCode), ERNIE 5.5 Flash Preview (Cline) | Sol medium, then Sonnet medium |
+| Ordinary stages | Gemini 4 Hydrogen, Muse Ember 1.1 (OpenCode), DeepSeek V4.1 Flash, MiMo V2.6 Flash | Sol medium, then Sonnet medium |
 | Wide code searches during planning | Same as ordinary stages | Same as ordinary stages |
 | Mechanical stages | MiMo V2.6 Flash, Hy4 Flash (both OpenCode), ERNIE 5.5 Flash Preview (Cline), Kilo Auto Free (Kilo) | Luna medium, then Sonnet medium |
 | Baseline and final test runs | Kilo Auto Free (Kilo), MiMo V2.6 Flash, Hy4 Flash, ERNIE 5.5 Flash Preview | Luna medium, then Haiku medium |
@@ -108,32 +108,31 @@ Default routes, used until you run the configure tool:
 <details>
 <summary>Full ranking of free models (lower is better; "limited" means a small or unclear free allowance)</summary>
 
-Scores are BenchLM coding/agentic scores and benchmarks read on December 3, 2026 ([coding](https://benchlm.ai/md/coding.md), [agentic](https://benchlm.ai/md/agentic.md)); third-party and unverified, and scores marked vendor are self-reported. Unscored models rank last.
+Scores are BenchLM coding/agentic scores and benchmarks read on December 12, 2026 ([coding](https://benchlm.ai/md/coding.md), [agentic](https://benchlm.ai/md/agentic.md)); third-party and unverified, and scores marked vendor are self-reported. Unscored models rank last.
 
 | Model | Provider | High-risk | Ordinary | Mechanical | Verification | Basis |
 |---|---|---|---|---|---|---|
-| Gemini 4 Hydrogen | Antigravity | 1 | 1 | 8 | 6 | coding 78.2, agentic 81.6 |
-| DeepSeek V4.1 Flash | OpenCode | 2 | 2 | 7 | - | coding 76.5, agentic 68.4 |
-| MiMo V2.6 Flash | OpenCode | 3 | 3 | 1 | 2 | coding 66.5, agentic 63 |
-| ERNIE 5.5 Flash Preview | Cline | 4 | 4 | 3 | 4 | DeepSWE 71.2 (vendor) |
-| Hy4 Flash | OpenCode | 5 | 7 | 2 | 3 | DeepSWE 64.6 (vendor), agentic 55.3 |
-| SWE-2 Flash Medium | Devin (limited) | 6 | 5 | - | - | DeepSWE 60.1, TB2.1 89.2 (vendor) |
-| GLM-5.3 Flash (Mistral hosted) | Mistral Vibe (limited) | 7 | 6 | 4 | 7 | coding 61.4, agentic 60.7 |
-| Kilo Auto Free | Kilo | 8 | 8 | 5 | 1 | router, 200 requests/hour; unscored |
-| Nemotron 3.5 Super VL | OpenCode | - | 9 | 6 | 5 | coding 46, agentic 45.1 |
-| Auto (default) | Qoder CLI (limited) | - | 10 | 9 | - | Auto routing; unscored |
-| Auto | Kiro CLI (limited) | - | 11 | 10 | - | 50 credits/month; unscored |
-| Default | Junie (limited) | - | 12 | 11 | - | Junie Lite; unscored |
+| DeepSeek V4.1 Flash | OpenCode | 1 | 3 | 7 | - | coding 78.7, agentic 68.5 |
+| Gemini 4 Hydrogen | Antigravity | 2 | 1 | 9 | 6 | coding 77.8, agentic 81.8 |
+| MiMo V2.6 Flash | OpenCode | 3 | 4 | 1 | 2 | coding 66.7, agentic 62.9 |
+| ERNIE 5.5 Flash Preview | Cline | 4 | 5 | 3 | 4 | DeepSWE 71.2 (vendor) |
+| Hy4 Flash | OpenCode | 5 | 8 | 2 | 3 | DeepSWE 64.6 (vendor), agentic 55.2 |
+| SWE-2 Flash Medium | Devin (limited) | 6 | 6 | - | - | DeepSWE 60.1, TB2.1 89.2 (vendor) |
+| GLM-5.3 Flash (Mistral hosted) | Mistral Vibe (limited) | 7 | 7 | 4 | 7 | coding 61.3, agentic 60.4 |
+| Muse Ember 1.1 | OpenCode | 8 | 2 | 8 | - | agentic 72.4; own daily request limit |
+| Kilo Auto Free | Kilo | 9 | 9 | 5 | 1 | router, 200 requests/hour; unscored |
+| Nemotron 3.5 Super VL | OpenCode | - | 10 | 6 | 5 | coding 46.1, agentic 45.1 |
+| Default (auto routing) | Qoder CLI (limited) | - | 11 | 10 | - | Auto routing; unscored |
+| Auto | Kiro CLI (limited) | - | 12 | 11 | - | 50 credits/month; unscored |
 | Auto (default) | GitHub Copilot (limited) | - | 13 | 12 | - | Copilot Free; unscored |
-| Mistral Medium 3.5 | Mistral Vibe (limited) | - | - | 13 | 8 | coding 41.5, agentic 44.2 |
-| Nemotron 3.5 Lightning | OpenCode | - | - | - | 9 | coding 25.6, agentic 23.8 |
-| Big Pickle | OpenCode | - | - | 14 | 10 | unscored |
-| Iceman | OpenCode | - | - | 15 | 11 | unscored |
-| Seaglass Alpha | OpenCode | - | - | 16 | 12 | unscored |
+| Nemotron 3.5 Lightning | OpenCode | - | - | - | 8 | coding 25.7, agentic 23.8 |
+| Big Pickle | OpenCode | - | - | 13 | 9 | unscored |
+| Iceman | OpenCode | - | - | 14 | 10 | unscored |
+| Flint 1.1 | OpenCode | - | - | 15 | 11 | unscored |
+| SubQ Savant 1.4 | OpenCode | - | - | 16 | 12 | unscored; own daily request limit |
 | SWE-1.6 Slow | Devin (limited) | - | - | 17 | - | unscored |
-| Flint 40B | OpenCode | - | - | - | 13 | unscored |
 
-Left out: LiquidAI LFM and other very small models, Kilo's individual `:free` models (Kilo uses only `kilo/kilo-auto/free`), Cline's paid models, and free models that failed a live probe on December 3, 2026 (OpenCode Tidepool Alpha; Cline Ling 3.2 Flash, Flint, Nemotron, Gemma 4 and Particle-1).
+Left out: LiquidAI LFM and other very small models, Kilo's individual `:free` models (Kilo uses only `kilo/kilo-auto/free`), Cline's paid models, free models that failed a live probe on December 12, 2026 (OpenCode Tidepool Alpha; Cline Ling 3.2 Flash and Nemotron 3 Ultra), and models no longer offered (OpenCode Seaglass Alpha and Flint 40B, Mistral Vibe's Mistral Medium 3.5, and Junie's default model, which returned no available models on December 3 and 12).
 </details>
 
 Fallback follows quota pools. Antigravity's free plan has one Gemini pool; OpenCode, Kilo, Devin, Qoder, Kiro, Junie, Copilot and Mistral Vibe each count as one pool; any other model is its own pool unless an error names the account. When a pool runs out, the skill skips every model in it and moves to the task's next free model; a model-specific failure skips only that model. Your fallbacks take over, in order, only after all of a task's free models have failed. Say `free-only` to disable fallbacks for a run. Paid fallbacks use each provider's subscription/API allowance; the planner always consumes its own allowance.
@@ -204,15 +203,15 @@ The planner then draws on the Antigravity Gemini pool that Gemini workers also u
 | Provider | Sign in | Models shippy uses | Free allowance (as reported, Dec 2026) |
 |---|---|---|---|
 | Antigravity | Google account in Antigravity | Gemini 4 Hydrogen | Free plan includes only [Gemini 4 Hydrogen](https://antigravity.google/docs/models), with a weekly quota shown in T3's quota panel |
-| OpenCode | Built in; free models need no sign-in | DeepSeek, MiMo, Hy4 Flash, Nemotron and other free models | Promotional; all free models share one pool; no published allowance. Seaglass, Iceman and Big Pickle may use your data to improve the model; Nemotron is trial use only |
+| OpenCode | Built in; free models need no sign-in | DeepSeek, MiMo, Hy4 Flash, Muse Ember, Nemotron and other free models | Free for a limited time with no end date; all free models share one pool; no published allowance, and Muse Ember and SubQ Savant have their own daily request limits. Iceman, Big Pickle and Flint may use your data to improve the model; SubQ Savant requests may be reviewed for misuse; Nemotron is trial use only |
 | Kilo | Kilo account via T3's sign-in prompt | `kilo/kilo-auto/free` | 200 requests per hour per IP; may route to providers that log prompts |
-| Cline | `cline auth` | ERNIE 5.5 Flash Preview `:free` | Rate-limited; usage may be used to improve models |
-| Devin (limited) | `devin auth login` | SWE-2 Flash, SWE-1.6 Slow | Light free quota; the SWE-2 Flash promotion was reported to end November 30, 2026, though it still ran on December 3 |
-| Qoder CLI (limited) | Run `qodercli`, then `/login` | Auto routing | Basic models with daily and monthly limits |
+| Cline | `cline auth` | ERNIE 5.5 Flash Preview `:free` | Rate-limited; usage may be used to improve models. Every `:free` probe failed on December 12, 2026 |
+| Devin (limited) | `devin auth login` | SWE-2 Flash, SWE-1.6 Slow | Light free quota; third parties report the SWE-2 Flash promotion ended November 30, 2026 (not confirmed by Cognition), though it still ran on December 12 |
+| Qoder CLI (limited) | Run `qodercli`, then `/login` | Default (auto routing) | Basic models with daily and monthly limits; a probe on December 12 was refused with a pricing link |
 | Kiro CLI (limited) | `kiro-cli login` | Auto | 50 credits per month |
-| Junie (limited) | Run `junie` and choose JetBrains account, or set `JUNIE_API_KEY` | Default (Junie Lite) | Junie Lite is free until December 31, 2026; a probe on December 3 returned no available models |
+| Junie (limited) | Run `junie` and choose JetBrains account, or set `JUNIE_API_KEY` | None (removed) | Junie Lite is free until December 31, 2026; probes on December 3 and 12 returned no available models |
 | GitHub Copilot (limited) | Run `copilot`, then `/login` | Default (Auto) | Copilot Free: small AI Credits allowance |
-| Mistral Vibe (limited) | Run `vibe` and complete its first-run setup | GLM-5.3 Flash, Mistral Medium 3.5 | Unpublished free Vibe budget |
+| Mistral Vibe (limited) | Run `vibe` and complete its first-run setup | GLM-5.3 Flash | Free plan includes limited Vibe coding sessions; budget unpublished |
 | Codex, Claude | Sign in to ChatGPT or Claude | Sol, Luna, Sonnet, Haiku (fallbacks) | Your paid plan or API allowance |
 
 Standalone CLIs, only needed for terminal sign-in: OpenCode `npm install -g opencode-ai`, Kilo `npm install -g @kilocode/cli`, Cline `npm install -g cline`, Kiro `curl -fsSL https://cli.kiro.dev/install | bash`, Qoder `curl -fsSL https://qoder.com/install | bash`, Devin `curl -fsSL https://cli.devin.ai/install.sh | bash`, Mistral Vibe `uv tool install mistral-vibe`, Copilot `npm install -g @github/copilot`. Free allowances come from vendor docs and third-party reports and change often; check each provider before relying on them. As of November 2, 2026, [OpenCode's free-model page](https://opencode.ai/v2/docs/console/models/#free-models) gives no fixed allowance or end date for its promotions, and the paid [OpenCode Go subscription](https://opencode.ai/v2/docs/console/go/)'s limits do not apply to them. The skill decides exhaustion only from provider errors and reported quota.

@@ -20,7 +20,7 @@
     "opencode": {
       "name": "OpenCode",
       "tier": "free",
-      "note": "Free promotional models share one quota pool; no published allowance",
+      "note": "Free limited-time models share one quota pool; no published allowance",
       "default": "route",
       "sharedPool": true
     },
@@ -34,20 +34,20 @@
     "acpRegistry_cline": {
       "name": "Cline",
       "tier": "free",
-      "note": ":free models, rate-limited; usage may be used to improve models",
+      "note": ":free models, rate-limited; usage may be used to improve models; all :free probes failed 2026-12-12",
       "default": "route"
     },
     "acpRegistry_devin": {
       "name": "Devin",
       "tier": "limited",
-      "note": "Light Free quota; the SWE-2 Flash promotion was reported to end 2026-11-30",
+      "note": "Light Free quota; the SWE-2 Flash promotion was reported (third party) to end 2026-11-30, still ran 2026-12-12",
       "default": "off",
       "sharedPool": true
     },
     "acpRegistry_qoder_cli": {
       "name": "Qoder CLI",
       "tier": "limited",
-      "note": "Free plan: basic models, daily and monthly limits",
+      "note": "Free plan: basic models, daily and monthly limits; probe got 403 (plan/quota) 2026-12-12",
       "default": "off",
       "sharedPool": true
     },
@@ -61,7 +61,7 @@
     "acpRegistry_junie": {
       "name": "Junie",
       "tier": "limited",
-      "note": "Junie Lite free until 2026-12-31 per JetBrains; needs a working sign-in",
+      "note": "Junie Lite free until 2026-12-31 per JetBrains; no models available in probes 2026-12-03 and 2026-12-12",
       "default": "off",
       "sharedPool": true
     },
@@ -75,7 +75,7 @@
     "acpRegistry_mistral_vibe": {
       "name": "Mistral Vibe",
       "tier": "limited",
-      "note": "Free Vibe budget unpublished",
+      "note": "Free Vibe: limited coding sessions, budget unpublished",
       "default": "off",
       "sharedPool": true
     },
@@ -101,12 +101,12 @@
         "thought_level": "medium"
       },
       "ranks": {
-        "high-risk": 1,
+        "high-risk": 2,
         "ordinary": 1,
-        "mechanical": 8,
+        "mechanical": 9,
         "verification": 6
       },
-      "basis": "coding 78.2, agentic 81.6"
+      "basis": "coding 77.8, agentic 81.8"
     },
     {
       "provider": "opencode",
@@ -114,11 +114,11 @@
       "label": "DeepSeek V4.1 Flash",
       "options": {},
       "ranks": {
-        "high-risk": 2,
-        "ordinary": 2,
+        "high-risk": 1,
+        "ordinary": 3,
         "mechanical": 7
       },
-      "basis": "coding 76.5, agentic 68.4"
+      "basis": "coding 78.7, agentic 68.5"
     },
     {
       "provider": "opencode",
@@ -127,11 +127,11 @@
       "options": {},
       "ranks": {
         "high-risk": 3,
-        "ordinary": 3,
+        "ordinary": 4,
         "mechanical": 1,
         "verification": 2
       },
-      "basis": "coding 66.5, agentic 63"
+      "basis": "coding 66.7, agentic 62.9"
     },
     {
       "provider": "acpRegistry_cline",
@@ -142,7 +142,7 @@
       },
       "ranks": {
         "high-risk": 4,
-        "ordinary": 4,
+        "ordinary": 5,
         "mechanical": 3,
         "verification": 4
       },
@@ -155,11 +155,11 @@
       "options": {},
       "ranks": {
         "high-risk": 5,
-        "ordinary": 7,
+        "ordinary": 8,
         "mechanical": 2,
         "verification": 3
       },
-      "basis": "DeepSWE 64.6 (vendor), agentic 55.3"
+      "basis": "DeepSWE 64.6 (vendor), agentic 55.2"
     },
     {
       "provider": "acpRegistry_devin",
@@ -168,22 +168,36 @@
       "options": {},
       "ranks": {
         "high-risk": 6,
-        "ordinary": 5
+        "ordinary": 6
       },
       "basis": "DeepSWE 60.1, TB2.1 89.2 (vendor)"
     },
     {
       "provider": "acpRegistry_mistral_vibe",
-      "id": "zai-glm-5-3-flash",
+      "id": "zai-glm-5-3-flash-vibe-free",
       "label": "GLM-5.3 Flash (Mistral hosted)",
       "options": {},
       "ranks": {
         "high-risk": 7,
-        "ordinary": 6,
+        "ordinary": 7,
         "mechanical": 4,
         "verification": 7
       },
-      "basis": "coding 61.4, agentic 60.7"
+      "basis": "coding 61.3, agentic 60.4"
+    },
+    {
+      "provider": "opencode",
+      "id": "opencode/muse-ember-1.1-free",
+      "label": "Muse Ember 1.1",
+      "options": {
+        "variant": "medium"
+      },
+      "ranks": {
+        "high-risk": 8,
+        "ordinary": 2,
+        "mechanical": 8
+      },
+      "basis": "agentic 72.4; own daily request limit"
     },
     {
       "provider": "acpRegistry_kilo",
@@ -193,8 +207,8 @@
         "mode": "code"
       },
       "ranks": {
-        "high-risk": 8,
-        "ordinary": 8,
+        "high-risk": 9,
+        "ordinary": 9,
         "mechanical": 5,
         "verification": 1
       },
@@ -208,20 +222,20 @@
         "variant": "medium"
       },
       "ranks": {
-        "ordinary": 9,
+        "ordinary": 10,
         "mechanical": 6,
         "verification": 5
       },
-      "basis": "coding 46, agentic 45.1"
+      "basis": "coding 46.1, agentic 45.1"
     },
     {
       "provider": "acpRegistry_qoder_cli",
-      "id": "auto",
+      "id": "default",
       "label": "Default",
       "options": {},
       "ranks": {
-        "ordinary": 10,
-        "mechanical": 9
+        "ordinary": 11,
+        "mechanical": 10
       },
       "basis": "Auto routing; unscored"
     },
@@ -231,21 +245,10 @@
       "label": "Kiro Auto",
       "options": {},
       "ranks": {
-        "ordinary": 11,
-        "mechanical": 10
-      },
-      "basis": "50 credits/month; unscored"
-    },
-    {
-      "provider": "acpRegistry_junie",
-      "id": "default",
-      "label": "Default",
-      "options": {},
-      "ranks": {
         "ordinary": 12,
         "mechanical": 11
       },
-      "basis": "Junie Lite; unscored"
+      "basis": "50 credits/month; unscored"
     },
     {
       "provider": "acpRegistry_github_copilot",
@@ -259,25 +262,14 @@
       "basis": "Copilot Free; unscored"
     },
     {
-      "provider": "acpRegistry_mistral_vibe",
-      "id": "mistral-medium-3.5",
-      "label": "Mistral Medium 3.5",
-      "options": {},
-      "ranks": {
-        "mechanical": 13,
-        "verification": 8
-      },
-      "basis": "coding 41.5, agentic 44.2"
-    },
-    {
       "provider": "opencode",
       "id": "opencode/nemotron-3.5-lightning-free",
       "label": "Nemotron 3.5 Lightning",
       "options": {},
       "ranks": {
-        "verification": 9
+        "verification": 8
       },
-      "basis": "coding 25.6, agentic 23.8"
+      "basis": "coding 25.7, agentic 23.8"
     },
     {
       "provider": "opencode",
@@ -285,8 +277,8 @@
       "label": "Big Pickle",
       "options": {},
       "ranks": {
-        "mechanical": 14,
-        "verification": 10
+        "mechanical": 13,
+        "verification": 9
       },
       "basis": "unscored"
     },
@@ -296,6 +288,17 @@
       "label": "Iceman",
       "options": {},
       "ranks": {
+        "mechanical": 14,
+        "verification": 10
+      },
+      "basis": "unscored"
+    },
+    {
+      "provider": "opencode",
+      "id": "opencode/flint-v1.1-free",
+      "label": "Flint 1.1",
+      "options": {},
+      "ranks": {
         "mechanical": 15,
         "verification": 11
       },
@@ -303,16 +306,14 @@
     },
     {
       "provider": "opencode",
-      "id": "opencode/seaglass-alpha-free",
-      "label": "Seaglass Alpha",
-      "options": {
-        "variant": "medium"
-      },
+      "id": "opencode/subq-savant-1.4-free",
+      "label": "SubQ Savant 1.4",
+      "options": {},
       "ranks": {
         "mechanical": 16,
         "verification": 12
       },
-      "basis": "unscored"
+      "basis": "unscored; own daily request limit"
     },
     {
       "provider": "acpRegistry_devin",
@@ -321,18 +322,6 @@
       "options": {},
       "ranks": {
         "mechanical": 17
-      },
-      "basis": "unscored"
-    },
-    {
-      "provider": "opencode",
-      "id": "opencode/flint-40b-free",
-      "label": "Flint 40B",
-      "options": {
-        "variant": "medium"
-      },
-      "ranks": {
-        "verification": 13
       },
       "basis": "unscored"
     },
