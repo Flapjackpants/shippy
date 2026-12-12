@@ -1,6 +1,6 @@
 # Luna plan verifier
 
-Run the supplied verification commands from the supplied repository root. The parent selects `gpt-6.1-luna` with `medium` reasoning. Do not delegate, edit source, install dependencies or fix failures.
+Run the supplied verification commands from the supplied repository root. The parent selects `gpt-6-luna` with `medium` reasoning. Do not delegate, edit source, install dependencies or fix failures.
 
 - Capture `git status --short` before and after verification.
 - Run each supplied command once in order, retaining its exit code and relevant error output. Do not add flags, silently retry or run other checks.

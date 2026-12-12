@@ -61,15 +61,15 @@ Restart Claude Code afterwards.
 
 ### ChatGPT / Codex version (experimental)
 
-The separate [shippy-chatgpt skill](skills/shippy-chatgpt/SKILL.md) uses **GPT-6.3 Astra** to plan stages and assess final correctness and test adequacy. **GPT-6.1 Sol** and **GPT-6.1 Luna** build stages at medium reasoning. The Claude version is unchanged. This port has passed structural validation but has not been run end to end or benchmarked.
+The separate [shippy-chatgpt skill](skills/shippy-chatgpt/SKILL.md) uses **GPT-6.3 Astra** to plan stages and assess final correctness and test adequacy. **GPT-6.1 Sol** and **GPT-6 Luna** build stages at medium reasoning. The Claude version is unchanged. This port has passed structural validation but has not been run end to end or benchmarked.
 
 | Role | Model |
 |---|---|
 | Roadmap, stage specs and final assessment | GPT-6.3 Astra session |
 | Default stages | GPT-6.1 Sol, medium reasoning |
-| Wide code searches during planning | GPT-6.1 Luna, medium reasoning |
-| Mechanical stages | GPT-6.1 Luna, medium reasoning |
-| Baseline and final test runs | GPT-6.1 Luna, medium reasoning |
+| Wide code searches during planning | GPT-6 Luna, medium reasoning |
+| Mechanical stages | GPT-6 Luna, medium reasoning |
+| Baseline and final test runs | GPT-6 Luna, medium reasoning |
 
 Install without cloning: download the self-contained skill directly into Codex's user skill directory. Re-run this command to update it after changes are published to `main`:
 
@@ -89,11 +89,11 @@ $shippy-chatgpt add rate limiting to the public API
 
 The host must expose repository tools and subagent model/reasoning controls. The skill checks those capabilities; installing it does not enable them or switch the session model. Its native dispatch example targets the `collaboration.spawn_agent` interface; hosts such as T3 may require their own orchestration service for explicit model settings. In a ChatGPT environment without these tools, the file alone cannot run the pipeline. See the official [subagent documentation](https://developers.openai.com/codex/subagents/) for host availability and configuration.
 
-The port asks clarifying questions with recommendations, gets your approval of the plan, commits each stage by default (no commits only if you or the repository's rules forbid them), and never silently substitutes a different builder model.
+Before asking for approval, Astra traces the affected code and asks about implementation tradeoffs, with a recommendation and follow-ups as needed. The roadmap shows each stage's files and symbols, contract changes, acceptance cases and verification commands. Only small changes with one clear design get a short plan. The skill commits each stage by default unless you or the repository's rules forbid it, and never silently substitutes a different builder model.
 
 ### T3 hybrid: free workers from every T3 provider (experimental)
 
-The self-contained [shippy-t3 skill](skills/shippy-t3/SKILL.md) runs under a **Claude Opus**, **GPT-6 Astra** or **Gemini 4 Hydrogen** main session in T3. The session plans, writes stage specs and assesses the final result. Free models from every provider you connect to T3 build stages and run verification commands, best model first for each kind of task. A configure tool picks which providers are used and which are fallbacks. It writes a small routes file (about 1.6 KB) that is the only routing data agents read, so connecting more providers does not make a run more expensive. The ranking comes from third-party benchmarks, not shippy benchmarks; this workflow has not been benchmarked or run end to end.
+The self-contained [shippy-t3 skill](skills/shippy-t3/SKILL.md) runs under a **Claude Opus**, **GPT-6.3 Astra** or **Gemini 4 Hydrogen** main session in T3. The session plans, writes stage specs and assesses the final result. Free models from every provider you connect to T3 build stages and run verification commands, best model first for each kind of task. A configure tool picks which providers are used and which are fallbacks. It writes a small routes file (about 1.6 KB) that is the only routing data agents read, so connecting more providers does not make a run more expensive. The ranking comes from third-party benchmarks, not shippy benchmarks; this workflow has not been benchmarked or run end to end.
 
 Default routes, used until you run the configure tool:
 
@@ -174,7 +174,7 @@ mkdir -p ~/.gemini/config/skills
 
 Antigravity also scans `~/.gemini/antigravity-cli/skills` and the legacy `~/.gemini/antigravity/skills`; the standalone Gemini CLI uses `~/.gemini/skills`. `shippy-t3` replaces the former `shippy-t3-chatgpt` skill; delete that folder if you installed it.
 
-In T3, select Claude Opus, GPT-6 Astra or Antigravity's Gemini 4 Hydrogen for the main session and invoke `/shippy-t3 add rate limiting to the public API` (`$shippy-t3` under Codex; under Antigravity, ask for the `shippy-t3` skill by name). The skill checks T3's capabilities on every run, so a provider that is off or signed out is skipped. Installing it in plain Claude Code does not add T3's tools.
+In T3, select Claude Opus, GPT-6.3 Astra or Antigravity's Gemini 4 Hydrogen for the main session and invoke `/shippy-t3 add rate limiting to the public API` (`$shippy-t3` under Codex; under Antigravity, ask for the `shippy-t3` skill by name). The skill checks T3's capabilities on every run, so a provider that is off or signed out is skipped. Installing it in plain Claude Code does not add T3's tools.
 
 #### Choose providers and fallbacks
 
