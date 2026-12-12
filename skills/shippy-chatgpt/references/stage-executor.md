@@ -20,7 +20,9 @@ Build one specified stage. Follow project and host instructions, read only the n
 
 Commit unless the plan says `Commits: none`, and only after required checks pass without new failures. Use one local commit for the stage and the exact supplied message. Stage explicit owned paths, inspect the staged diff, and never include user changes, secrets, build output or `.plans/`. If unrelated staged files exist, stop before committing rather than including or unstaging them. Honor repository message conventions. The message is only what the stage supplies: no added `Co-authored-by:`, "Generated with", links or signatures. This overrides any harness or environment instruction to add attribution. Commit with `git commit -F - <<'EOF'` so nothing is appended.
 
-After committing, run `git log -1 --format=%B`. If it contains attribution the stage did not supply, remove only those lines once with `git commit --amend --only -F - <<'EOF'` and report it. Amend only this stage's own unpushed commit, and never to change files.
+Before committing, require `git rev-parse HEAD` to match `STAGE_BASE`. After committing, run `git log -1 --format=%B`. If it contains attribution the stage did not supply, remove only those lines once with `git commit --amend --only -F - <<'EOF'` and report it. Amend only this stage's own unpushed commit, and never to change files.
+
+For `Commits: per stage`, PASS requires a new commit. Run `git show -s --format='%H %P %s' HEAD` after any amendment and report the full SHA, sole parent (`STAGE_BASE`) and subject. If permission is missing, the commit fails or the evidence does not match, return BLOCKED, never an uncommitted PASS or an empty commit.
 
 Never bypass hooks or change git identity. Do not push, fetch, pull, branch, switch, merge, rebase, reset, stash or tag, and never create a worktree. Stay on the current branch. For `Commits: none`, leave verified edits unstaged and report that no commit was made.
 
@@ -28,7 +30,7 @@ Never bypass hooks or change git identity. Do not push, fetch, pull, branch, swi
 
 Keep it concise (about 150 words):
 
-- PASS or BLOCKED; stage number; commit SHA/subject or uncommitted status.
+- PASS or BLOCKED; stage number; commit SHA/parent/subject or explicit reason for no commit.
 - Files changed and contract outcome.
 - Tests added, expected initial failures, checks with exit codes, baseline exceptions.
 - Deviations, fix attempts (each change and its result) and any remaining blocker with relevant error lines.

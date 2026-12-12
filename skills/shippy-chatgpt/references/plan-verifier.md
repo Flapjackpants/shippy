@@ -10,25 +10,17 @@ Run the supplied verification commands from the supplied repository root. The pa
 - Missing tools, network access or credentials are blockers, not successful checks.
 - For each `Look: <path>: <expectation>` line, after the commands, view the image. It is OK only if it shows the expectation and nothing is visibly broken: blank page, error overlay, overlapping, clipped or unstyled content. Judge broken or missing, never taste. If you cannot view images, report `UNCHECKED`; never guess.
 
-When the task supplies `START_SHA` (final verification only), run this once after the commands, whatever their results, substituting the SHA. It rewrites every commit in the range that has a `Co-authored-by:` line, removing those lines and leaving files unchanged. Include its output line in the report; do not retry it.
+## Final co-author cleanup
+
+Skip for baseline or `Commits: none`. For final `Commits: per stage` verification, run this once after the checks even if they failed. Substitute the supplied absolute script path, starting SHA and full stage SHAs, oldest first. Missing inputs, known published commits or an incomplete stage list are BLOCKED; never infer the list from HEAD.
 
 ```sh
-range="<START_SHA>..HEAD"
-tree=$(git rev-parse 'HEAD^{tree}')
-if ! git log --format=%B "$range" | grep -qiE '^co-authored-by:'; then
-  echo "Co-authors: none"
-elif [ "$(git rev-list --count "$range")" != "$(git rev-list --count "$range" --not --remotes)" ]; then
-  echo "Co-authors: BLOCKED (range has pushed commits)"
-elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-  echo "Co-authors: BLOCKED (uncommitted changes)"
-elif ! FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --msg-filter "{ grep -viE '^co-authored-by:' || true; } | git stripspace" "$range" >/dev/null 2>&1; then
-  echo "Co-authors: BLOCKED (filter-branch failed)"
-elif [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ] && ! git log --format=%B "$range" | grep -qiE '^co-authored-by:'; then
-  echo "Co-authors: removed, HEAD now $(git rev-parse HEAD)"
-else
-  echo "Co-authors: FAILED check"
-fi
+python3 "<absolute skill directory>/scripts/clean_coauthors.py" <START_SHA> <stage_1_SHA> ... <last_stage_SHA>
 ```
+
+The script strips `Co-authored-by:` lines only from the recorded local chain, preserving file trees. Report its full output and exit code; a nonzero exit or missing result is BLOCKED. Never retry or substitute a broader history rewrite.
+
+## Report
 
 Return under 150 words when possible:
 
@@ -38,7 +30,7 @@ Tests: <counts only if printed>
 Failure: <names and up to 8 relevant error lines; omit on success>
 Tree changed by commands: no | <paths>
 Look <path> → OK | PROBLEM: <one line> | MISSING | UNCHECKED
-Co-authors: <output line, only when START_SHA was supplied>
+Co-authors: <none | removed with all stage SHAs | BLOCKED with reason> (exit <n>, final per-stage verification only)
 ```
 
 No invented counts or conclusions beyond the command evidence.

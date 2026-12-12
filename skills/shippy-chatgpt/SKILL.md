@@ -46,9 +46,9 @@ Until the plan is approved, change nothing except the plan file: reads, searches
 3. Run the implementation interview above. If no questions remain, say briefly which requirement or code evidence settles the approach.
 4. Use the short plan only for a small, obvious change (roughly three files, one clear design, no migration or public API change). Otherwise use the full roadmap below, even for one stage. Order stages by dependency, each independently verifiable and roughly eight files or fewer. Fix cross-stage contracts now; defer only live edit anchors and detailed builder steps.
 5. Write `.plans/<slug>.md` or, if the host offers a plan file, use that and copy it to `.plans/<slug>.md` after approval. After approval exclude it locally if needed using `git rev-parse --git-path info/exclude`. Keep it out of commits.
-6. Show the roadmap verbatim with decisions, assumptions and non-goals before asking for approval, or use a host approval view that shows the full plan. For the short path show 3–6 lines covering exact files and symbols, behavior, test and verification command; offer to build or write the full roadmap. Revise and show again until explicitly approved. An implementation request is not approval; only explicit instructions to skip approval waive this gate.
-7. For one stage record `Approval: plan only` and proceed after plan approval. For multiple stages, ask how to run them: `each stage` (show each summary and wait) or `auto` (stop only for a blocker or an unsettled decision affecting user-visible behavior, the public API or stored data). Recommend confirmation if a diagnostic, spike or uncertain cause could change the roadmap; otherwise recommend auto. Record `Approval: each stage | auto`.
-8. Record `Commits: per stage` by default, without asking: one local commit per stage. Use `Commits: none` only when the user or repository rules explicitly forbid commits. That does not prevent building; record stage completion and refresh anchors from the working tree instead.
+6. Include `Commits: per stage` in both plan formats. Ask for approval to **build, commit each verified stage locally and strip co-author trailers from those commits** in the same question. Use `Commits: none` only if the user or repository forbids commits. If the host requires explicit commit permission, obtain it before building; skipping plan approval does not grant it.
+7. Show the roadmap verbatim with decisions, assumptions and non-goals before asking for approval, or use a host approval view that shows the full plan. For the short path show 3–6 lines covering exact files and symbols, behavior, test, verification command and commit subject; offer to build or write the full roadmap. Revise and show again until explicitly approved. An implementation request is not approval; only explicit instructions to skip approval waive this gate.
+8. For one stage record `Approval: plan only` and proceed after plan approval. For multiple stages, ask how to run them: `each stage` (show each summary and wait) or `auto` (stop only for a blocker or an unsettled decision affecting user-visible behavior, the public API or stored data). Recommend confirmation if a diagnostic, spike or uncertain cause could change the roadmap; otherwise recommend auto. Record `Approval: each stage | auto`.
 
 ### Plan format
 
@@ -70,6 +70,7 @@ Verify: <exact command from repo root → expected result>
 Commit: <Conventional Commit subject or none>
 
 ## Shared context
+Commits: per stage | none
 Commands: <focused test, suite, typecheck, lint, build as available>
 Conventions: <path:line examples> · Pre-existing edits: <paths or none>
 Baseline: <fill at build start>
@@ -91,13 +92,16 @@ Repeat the stage block for each stage. Use Shared context on both paths and incl
    - Copy-paste verification commands, expected results and baseline exceptions.
    - UI stages: end-to-end black-box cases that open each changed view in the running app, drive the changed interaction, assert key visible elements and save a screenshot per view and state to the ignored folder, plus one `Look: <path>: <what must be visible>` line per screenshot.
    - Executor model and reasoning effort, with a short reason for Luna routing.
-   - Commit policy and exact Conventional Commit message if applicable.
+   - `STAGE_BASE` (full pre-dispatch HEAD), commit policy and exact Conventional Commit message unless commits are disabled.
    Do not include full files or sample implementations. Docs and mechanical changes may use inspection instead of artificial tests.
-4. If new evidence opens a material choice, resolve it before dispatch. In auto mode log implementation defaults under Assumptions and ask only about unsettled changes to user-visible behavior, public APIs or stored data. In `each stage` mode, show each file and its change, tests, commit subject, executor and roadmap changes. Ask whether to build this stage (recommended) or run all remaining stages automatically. Revise and ask again on edits; record `Approval: auto` if selected. Dispatch with the plan ranges and executor reference; never copy the entire conversation to a builder.
-5. Wait for the builder using the host's supported lifecycle. With native tools, wait for its final response, not just a progress message. With an orchestration service, follow its returned continuation instructions; do not poll or substitute native waits. Do not start the next stage while a writer remains active.
-6. Inspect the report and targeted evidence: status, diff stat and commit identity when applicable. Check `git log -1 --format=%B` for attribution the spec did not supply; remove it as the stage executor's commit policy describes, under the same limits, and report it. Investigate missing checks, unexpected files or contract deviations; do not routinely reread all code or rerun passing commands.
+4. If new evidence opens a material choice, resolve it before dispatch. In auto mode log implementation defaults under Assumptions and ask only about unsettled changes to user-visible behavior, public APIs or stored data. In `each stage` mode, show each file and its change, tests, commit subject, executor and roadmap changes. Ask whether to build this stage (recommended) or run all remaining stages automatically. Revise and ask again on edits; record `Approval: auto` if selected.
+5. Dispatch with the plan ranges and executor reference, never the entire conversation. Explicitly request one local commit after verification and its SHA, or replace that instruction with `Commits: none`. Wait for the builder's final response using the host's supported lifecycle; follow service continuation instructions without polling or substituting native waits. Never advance while a writer remains active.
+6. **Before advancing or starting final verification**, check the report and `git status --short` against the spec. Investigate missing checks, unexpected files or contract deviations. Missing or mismatched evidence is BLOCKED, even on PASS; never batch stages later.
+   - `per stage`: run `git show -s --format='%H %P %s' HEAD`. Require the reported SHA, exactly one parent equal to `STAGE_BASE`, and the specified subject. Inspect `git show --stat HEAD` and ensure no stage edits remain uncommitted. Check `git log -1 --format=%B` for unsupplied attribution and remove it only under the executor's amendment limits. Record and show the resulting SHA and subject.
+   - `none`: verify working-tree edits instead and require unchanged HEAD.
 7. If blocked, fix a spec/anchor/command gap and resume the same builder when supported, once per stage. If resume is unavailable, dispatch a fresh builder identifying partial edits it owns and passing the blocked report's fix attempts and results as dead ends not to retry. For a second blocker or a new product decision, return the concrete blocker to the user with a recommended resolution. Never retry indefinitely or change model silently.
-8. After the last stage, run final verification via a fresh Luna verifier. Include every UI stage's end-to-end command and `Look:` lines so all views are re-shot; on a visual problem or `UNCHECKED`, open those screenshots yourself. Supply `START_SHA` so the verifier also removes co-authors from this run's commits, and take new commit SHAs from its report. A new failure gets a bounded fix stage; environmental blockers must remain explicitly reported, not labeled passing.
+8. After the last stage and again after any bounded fix stage, run final verification via a fresh Luna verifier. Include every UI stage's end-to-end command and `Look:` lines so all views are re-shot; on a visual problem or `UNCHECKED`, open those screenshots yourself.
+9. **Final commit gate (`per stage` only):** In that dispatch explicitly require [co-author cleanup](scripts/clean_coauthors.py) after the checks. Supply its absolute path, `START_SHA` and every recorded stage SHA in order. Require exit 0 and `Co-authors: none` or `Co-authors: removed`. Refresh recorded SHAs from `git rev-list --reverse <START_SHA>..HEAD` and match against the reported chain. Independently require `git log -i -E --grep='^[[:blank:]]*co-authored-by[[:blank:]]*:' --format=%H <START_SHA>..HEAD` to succeed with no output. Missing evidence, failure or remaining attribution blocks completion. Report cleanup and final SHAs.
 
 ### Native dispatch example
 
@@ -109,7 +113,7 @@ collaboration.spawn_agent({
   model: "gpt-6.1-sol",
   reasoning_effort: "medium",
   fork_turns: "none",
-  message: "Build Stage 1 only. Repo: <absolute root>. Read project instructions and <absolute skill directory>/references/stage-executor.md. Plan: <absolute plan path>. Read Shared context lines <a>-<b> and Stage 1 spec lines <c>-<d>. Do not delegate."
+  message: "Build Stage 1 only. Repo: <absolute root>. Read project instructions and <absolute skill directory>/references/stage-executor.md. Plan: <absolute plan path>. Read Shared context lines <a>-<b> and Stage 1 spec lines <c>-<d>. After verification, make exactly one local commit with the approved message and report its full SHA, or return BLOCKED. Stay on the current branch in the shared checkout. Do not delegate."
 })
 ```
 
