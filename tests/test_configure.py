@@ -41,19 +41,19 @@ class TestConfigureBlackBox(unittest.TestCase):
 
         expected_hr = [
             "opencode/deepseek-v4.1-flash-free",
+            "gemini-helium",
             "gemini-4-hydrogen",
-            "opencode/mimo-v2.6-flash-free",
-            "baidu/ernie-5.5-flash-preview:free",
+            "opencode/muse-ember-1.1-free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["high-risk"]["free"]], expected_hr
         )
 
         expected_ord = [
+            "gemini-helium",
             "gemini-4-hydrogen",
-            "opencode/muse-ember-1.1-free",
             "opencode/deepseek-v4.1-flash-free",
-            "opencode/mimo-v2.6-flash-free",
+            "opencode/muse-ember-1.1-free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["ordinary"]["free"]], expected_ord
@@ -62,8 +62,8 @@ class TestConfigureBlackBox(unittest.TestCase):
         expected_mech = [
             "opencode/mimo-v2.6-flash-free",
             "opencode/hy4-flash-free",
-            "baidu/ernie-5.5-flash-preview:free",
             "kilo/kilo-auto/free",
+            "opencode/nemotron-3.5-super-vl-free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["mechanical"]["free"]], expected_mech
@@ -73,7 +73,7 @@ class TestConfigureBlackBox(unittest.TestCase):
             "kilo/kilo-auto/free",
             "opencode/mimo-v2.6-flash-free",
             "opencode/hy4-flash-free",
-            "baidu/ernie-5.5-flash-preview:free",
+            "opencode/nemotron-3.5-super-vl-free",
         ]
         self.assertEqual(
             [m["id"] for m in routes["verification"]["free"]], expected_ver

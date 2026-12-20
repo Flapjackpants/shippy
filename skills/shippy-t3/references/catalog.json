@@ -9,10 +9,11 @@
     "antigravity": {
       "name": "Antigravity",
       "tier": "free",
-      "note": "Free plan: Gemini 4 Hydrogen only; weekly quota in T3's quota panel",
+      "note": "Free plan: Gemini Helium and Gemini 4 Hydrogen share one weekly quota shown in T3's quota panel",
       "default": "route",
       "pools": {
         "gemini": [
+          "gemini-helium",
           "gemini-4-hydrogen"
         ]
       }
@@ -27,48 +28,48 @@
     "acpRegistry_kilo": {
       "name": "Kilo",
       "tier": "free",
-      "note": "kilo-auto/free: 200 requests/hour per IP",
+      "note": "kilo-auto/free: rate-limited; may route to providers that log prompts",
       "default": "route",
       "sharedPool": true
     },
     "acpRegistry_cline": {
       "name": "Cline",
       "tier": "free",
-      "note": ":free models, rate-limited; usage may be used to improve models; all :free probes failed 2026-12-12",
+      "note": ":free models only for existing Cline accounts (sign-ups closed 2026-12-16; credits end 2027-01-15); usage may be used to improve models; no catalog model passed probes on 2026-12-12 or 2026-12-20",
       "default": "route"
     },
     "acpRegistry_devin": {
       "name": "Devin",
       "tier": "limited",
-      "note": "Light Free quota; the SWE-2 Flash promotion was reported (third party) to end 2026-11-30, still ran 2026-12-12",
+      "note": "Light Free quota; SWE-2 Flash ran on 2026-12-20 although third parties reported its promotion ending 2026-11-30; Devin Free mode now uses SWE-2.1",
       "default": "off",
       "sharedPool": true
     },
     "acpRegistry_qoder_cli": {
       "name": "Qoder CLI",
       "tier": "limited",
-      "note": "Free plan: basic models, daily and monthly limits; probe got 403 (plan/quota) 2026-12-12",
+      "note": "Free plan: basic models, daily and monthly limits; probes got 403 (plan/quota) on 2026-12-12 and 2026-12-20",
       "default": "off",
       "sharedPool": true
     },
     "acpRegistry_kiro_cli": {
       "name": "Kiro CLI",
       "tier": "limited",
-      "note": "Free: 50 credits per month",
+      "note": "Free: 50 credits per month; models cost 0.05x to 1.3x Auto's credits",
       "default": "off",
       "sharedPool": true
     },
     "acpRegistry_junie": {
       "name": "Junie",
       "tier": "limited",
-      "note": "Junie Lite free until 2026-12-31 per JetBrains; no models available in probes 2026-12-03 and 2026-12-12",
+      "note": "Junie Lite offer valid until 2026-12-31 per JetBrains; no models available in probes 2026-12-03, 2026-12-12 and 2026-12-20",
       "default": "off",
       "sharedPool": true
     },
     "acpRegistry_github_copilot": {
       "name": "GitHub Copilot",
       "tier": "limited",
-      "note": "Copilot Free: small AI Credits allowance; sign in first",
+      "note": "Copilot Free: small AI Credits allowance; interaction data may train models unless you opt out",
       "default": "off",
       "sharedPool": true
     },
@@ -94,21 +95,6 @@
   },
   "models": [
     {
-      "provider": "antigravity",
-      "id": "gemini-4-hydrogen",
-      "label": "Gemini 4 Hydrogen",
-      "options": {
-        "thought_level": "medium"
-      },
-      "ranks": {
-        "high-risk": 2,
-        "ordinary": 1,
-        "mechanical": 9,
-        "verification": 6
-      },
-      "basis": "coding 77.8, agentic 81.8"
-    },
-    {
       "provider": "opencode",
       "id": "opencode/deepseek-v4.1-flash-free",
       "label": "DeepSeek V4.1 Flash",
@@ -116,74 +102,39 @@
       "ranks": {
         "high-risk": 1,
         "ordinary": 3,
-        "mechanical": 7
+        "mechanical": 6
       },
-      "basis": "coding 78.7, agentic 68.5"
+      "basis": "coding 86, agentic 76.4 (1214)"
     },
     {
-      "provider": "opencode",
-      "id": "opencode/mimo-v2.6-flash-free",
-      "label": "MiMo V2.6 Flash",
-      "options": {},
+      "provider": "antigravity",
+      "id": "gemini-helium",
+      "label": "Gemini Helium",
+      "options": {
+        "thought_level": "medium"
+      },
+      "ranks": {
+        "high-risk": 2,
+        "ordinary": 1,
+        "mechanical": 8,
+        "verification": 5
+      },
+      "basis": "coding 80.2, agentic 86.2"
+    },
+    {
+      "provider": "antigravity",
+      "id": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "options": {
+        "thought_level": "medium"
+      },
       "ranks": {
         "high-risk": 3,
-        "ordinary": 4,
-        "mechanical": 1,
-        "verification": 2
+        "ordinary": 2,
+        "mechanical": 9,
+        "verification": 6
       },
-      "basis": "coding 66.7, agentic 62.9"
-    },
-    {
-      "provider": "acpRegistry_cline",
-      "id": "baidu/ernie-5.5-flash-preview:free",
-      "label": "ERNIE 5.5 Flash Preview",
-      "options": {
-        "mode": "act"
-      },
-      "ranks": {
-        "high-risk": 4,
-        "ordinary": 5,
-        "mechanical": 3,
-        "verification": 4
-      },
-      "basis": "DeepSWE 71.2 (vendor)"
-    },
-    {
-      "provider": "opencode",
-      "id": "opencode/hy4-flash-free",
-      "label": "Hy4 Flash",
-      "options": {},
-      "ranks": {
-        "high-risk": 5,
-        "ordinary": 8,
-        "mechanical": 2,
-        "verification": 3
-      },
-      "basis": "DeepSWE 64.6 (vendor), agentic 55.2"
-    },
-    {
-      "provider": "acpRegistry_devin",
-      "id": "swe-2-flash-medium",
-      "label": "SWE-2 Flash Medium",
-      "options": {},
-      "ranks": {
-        "high-risk": 6,
-        "ordinary": 6
-      },
-      "basis": "DeepSWE 60.1, TB2.1 89.2 (vendor)"
-    },
-    {
-      "provider": "acpRegistry_mistral_vibe",
-      "id": "zai-glm-5-3-flash-vibe-free",
-      "label": "GLM-5.3 Flash (Mistral hosted)",
-      "options": {},
-      "ranks": {
-        "high-risk": 7,
-        "ordinary": 7,
-        "mechanical": 4,
-        "verification": 7
-      },
-      "basis": "coding 61.3, agentic 60.4"
+      "basis": "coding 76.6, agentic 81.8"
     },
     {
       "provider": "opencode",
@@ -193,11 +144,61 @@
         "variant": "medium"
       },
       "ranks": {
-        "high-risk": 8,
-        "ordinary": 2,
-        "mechanical": 8
+        "high-risk": 4,
+        "ordinary": 4,
+        "mechanical": 7
       },
-      "basis": "agentic 72.4; own daily request limit"
+      "basis": "coding 68.6, agentic 71; own daily request limit"
+    },
+    {
+      "provider": "opencode",
+      "id": "opencode/mimo-v2.6-flash-free",
+      "label": "MiMo V2.6 Flash",
+      "options": {},
+      "ranks": {
+        "high-risk": 5,
+        "ordinary": 5,
+        "mechanical": 1,
+        "verification": 2
+      },
+      "basis": "coding 66.6, agentic 62.9"
+    },
+    {
+      "provider": "opencode",
+      "id": "opencode/hy4-flash-free",
+      "label": "Hy4 Flash",
+      "options": {},
+      "ranks": {
+        "high-risk": 6,
+        "ordinary": 6,
+        "mechanical": 2,
+        "verification": 3
+      },
+      "basis": "DeepSWE 64.6 (vendor), agentic 59.4"
+    },
+    {
+      "provider": "acpRegistry_devin",
+      "id": "swe-2-flash-medium",
+      "label": "SWE-2 Flash Medium",
+      "options": {},
+      "ranks": {
+        "high-risk": 7,
+        "ordinary": 7
+      },
+      "basis": "DeepSWE 60.1, TB2.1 89.2 (vendor)"
+    },
+    {
+      "provider": "acpRegistry_mistral_vibe",
+      "id": "zai-glm-5-3-flash-vibe-free",
+      "label": "GLM-5.3 Flash (Mistral hosted)",
+      "options": {},
+      "ranks": {
+        "high-risk": 8,
+        "ordinary": 8,
+        "mechanical": 3,
+        "verification": 7
+      },
+      "basis": "coding 61.2, agentic 60.6"
     },
     {
       "provider": "acpRegistry_kilo",
@@ -208,11 +209,11 @@
       },
       "ranks": {
         "high-risk": 9,
-        "ordinary": 9,
-        "mechanical": 5,
+        "ordinary": 14,
+        "mechanical": 4,
         "verification": 1
       },
-      "basis": "router, 200 requests/hour; unscored"
+      "basis": "router; unscored"
     },
     {
       "provider": "opencode",
@@ -222,11 +223,53 @@
         "variant": "medium"
       },
       "ranks": {
-        "ordinary": 10,
-        "mechanical": 6,
-        "verification": 5
+        "ordinary": 9,
+        "mechanical": 5,
+        "verification": 4
       },
-      "basis": "coding 46.1, agentic 45.1"
+      "basis": "coding 46.3, agentic 47.2"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "claude-sonnet-4.5",
+      "label": "Claude Sonnet 4.5 (Kiro)",
+      "options": {},
+      "ranks": {
+        "ordinary": 10
+      },
+      "basis": "coding 46.5, agentic 47.8; 1.3x credits"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "glm-5",
+      "label": "GLM-5 (Kiro)",
+      "options": {},
+      "ranks": {
+        "ordinary": 11
+      },
+      "basis": "coding 45.1, agentic 42.3; 0.5x credits"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "minimax-m2.5",
+      "label": "MiniMax M2.5 (Kiro)",
+      "options": {},
+      "ranks": {
+        "ordinary": 12,
+        "mechanical": 14
+      },
+      "basis": "agentic 37.4; 0.25x credits"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "deepseek-3.2",
+      "label": "DeepSeek 3.2 (Kiro)",
+      "options": {},
+      "ranks": {
+        "ordinary": 13,
+        "mechanical": 13
+      },
+      "basis": "coding 37.5, agentic 36.2; 0.25x credits"
     },
     {
       "provider": "acpRegistry_qoder_cli",
@@ -234,7 +277,7 @@
       "label": "Default",
       "options": {},
       "ranks": {
-        "ordinary": 11,
+        "ordinary": 15,
         "mechanical": 10
       },
       "basis": "Auto routing; unscored"
@@ -245,21 +288,52 @@
       "label": "Kiro Auto",
       "options": {},
       "ranks": {
-        "ordinary": 12,
-        "mechanical": 11
+        "ordinary": 16,
+        "mechanical": 15
       },
-      "basis": "50 credits/month; unscored"
+      "basis": "1x credits; unscored"
     },
     {
       "provider": "acpRegistry_github_copilot",
-      "id": "default",
-      "label": "Default",
+      "id": "auto",
+      "label": "Auto",
       "options": {},
       "ranks": {
-        "ordinary": 13,
-        "mechanical": 12
+        "ordinary": 17,
+        "mechanical": 16
       },
       "basis": "Copilot Free; unscored"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "qwen3-coder-next",
+      "label": "Qwen3 Coder Next (Kiro)",
+      "options": {},
+      "ranks": {
+        "mechanical": 11,
+        "verification": 14
+      },
+      "basis": "unscored; 0.05x credits"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "minimax-m2.1",
+      "label": "MiniMax M2.1 (Kiro)",
+      "options": {},
+      "ranks": {
+        "mechanical": 12
+      },
+      "basis": "unscored; 0.15x credits"
+    },
+    {
+      "provider": "acpRegistry_kiro_cli",
+      "id": "claude-haiku-4.5",
+      "label": "Claude Haiku 4.5 (Kiro)",
+      "options": {},
+      "ranks": {
+        "verification": 13
+      },
+      "basis": "coding 32.4, agentic 29.9; 0.4x credits"
     },
     {
       "provider": "opencode",
@@ -269,7 +343,7 @@
       "ranks": {
         "verification": 8
       },
-      "basis": "coding 25.7, agentic 23.8"
+      "basis": "coding 25.5, agentic 23.3"
     },
     {
       "provider": "opencode",
@@ -277,7 +351,7 @@
       "label": "Big Pickle",
       "options": {},
       "ranks": {
-        "mechanical": 13,
+        "mechanical": 17,
         "verification": 9
       },
       "basis": "unscored"
@@ -288,7 +362,7 @@
       "label": "Iceman",
       "options": {},
       "ranks": {
-        "mechanical": 14,
+        "mechanical": 18,
         "verification": 10
       },
       "basis": "unscored"
@@ -299,7 +373,7 @@
       "label": "Flint 1.1",
       "options": {},
       "ranks": {
-        "mechanical": 15,
+        "mechanical": 19,
         "verification": 11
       },
       "basis": "unscored"
@@ -310,7 +384,7 @@
       "label": "SubQ Savant 1.4",
       "options": {},
       "ranks": {
-        "mechanical": 16,
+        "mechanical": 20,
         "verification": 12
       },
       "basis": "unscored; own daily request limit"
@@ -321,7 +395,7 @@
       "label": "SWE-1.6 Slow",
       "options": {},
       "ranks": {
-        "mechanical": 17
+        "mechanical": 21
       },
       "basis": "unscored"
     },
